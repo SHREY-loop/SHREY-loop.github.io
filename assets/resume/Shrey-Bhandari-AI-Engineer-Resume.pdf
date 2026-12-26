@@ -16,7 +16,7 @@ endobj
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R ]
+/Annots [ 4 0 R 5 0 R 6 0 R 17 0 R ]
 /Contents 7 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Parent 2 0 R
@@ -51,7 +51,7 @@ endobj
 /URI (https\072\057\057www\056linkedin\056com\057in\057shrey\055bhandari\05597839b23a)
 >>
 /Border [ 0 0 0 ]
-/Rect [ 147.5018 731.1298 332.6924 742.8898 ]
+/Rect [ 98.2911 731.1298 283.4817 742.8898 ]
 /Subtype /Link
 /Type /Annot
 >>
@@ -64,14 +64,14 @@ endobj
 /URI (https\072\057\057github\056com\057SHREY\055loop)
 >>
 /Border [ 0 0 0 ]
-/Rect [ 341.5712 731.1298 447.7738 742.8898 ]
+/Rect [ 292.3605 731.1298 398.5631 742.8898 ]
 /Subtype /Link
 /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Length 8645
+/Length 8735
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -101,7 +101,7 @@ Q
 q
 1 0 0 1 42 729.8898 cm
 q
-BT 1 0 0 1 0 3.2 Tm 105.5018 0 Td 13 TL /F1 9.8 Tf .121569 .372549 .658824 rg (linkedin.com/in/shrey-bhandari-97839b23a) Tj .133333 .133333 .133333 rg ( \177 ) Tj .121569 .372549 .658824 rg (github.com/SHREY-loop) Tj T* -105.5018 0 Td ET
+BT 1 0 0 1 0 3.2 Tm 56.2911 0 Td 13 TL /F1 9.8 Tf .121569 .372549 .658824 rg (linkedin.com/in/shrey-bhandari-97839b23a) Tj .133333 .133333 .133333 rg ( \177 ) Tj .121569 .372549 .658824 rg (github.com/SHREY-loop) Tj .133333 .133333 .133333 rg ( \177 ) Tj .121569 .372549 .658824 rg (shrey-loop.github.io) Tj T* -56.2911 0 Td ET
 Q
 Q
 q
@@ -803,32 +803,47 @@ endobj
 /Trapped /False
 >>
 endobj
+17 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 411.4697 731.1298 496.9845 742.8898 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057shrey\055loop\056github\056io)
+>>
+/P 3 0 R
+>>
+endobj
 xref
-0 17
+0 18
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000149 00000 n 
-0000000378 00000 n 
-0000000577 00000 n 
-0000000808 00000 n 
-0000001007 00000 n 
-0000009704 00000 n 
-0000009757 00000 n 
-0000009864 00000 n 
-0000009977 00000 n 
-0000010093 00000 n 
-0000010320 00000 n 
-0000010565 00000 n 
-0000010758 00000 n 
-0000020064 00000 n 
+0000000385 00000 n 
+0000000584 00000 n 
+0000000814 00000 n 
+0000001013 00000 n 
+0000009800 00000 n 
+0000009853 00000 n 
+0000009960 00000 n 
+0000010073 00000 n 
+0000010189 00000 n 
+0000010416 00000 n 
+0000010661 00000 n 
+0000010854 00000 n 
+0000020160 00000 n 
+0000020509 00000 n 
 trailer
 <<
-/Size 17
+/Size 18
 /Root 1 0 R
 /Info 16 0 R
 /ID [ <745c560dec8b91d13f1dad7aada63fbb> <745c560dec8b91d13f1dad7aada63fbb> ]
 >>
 startxref
-20413
+20717
 %%EOF
