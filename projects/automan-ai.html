@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automan AI — Grounded Conversational Analytics | Shrey Bhandari</title>
+<meta name="description" content="An architecture study of Automan AI, an industrial conversational analytics platform where the backend computes answers and the LLM only explains them.">
+<meta name="author" content="Shrey Bhandari">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="Automan AI — Grounded Conversational Analytics">
+<meta property="og:description" content="Architecture exploration of an enterprise LLM analytics system, studied alongside a senior developer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f26a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23101408'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header scrolled">
+  <div class="wrap nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">SB</span><span class="logo-word">Shrey Bhandari</span></a>
+    <nav class="nav-links" aria-label="Project navigation">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="factory-vision.html">Factory Vision</a>
+      <a href="shopping-analytics.html">Analytics</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="../index.html#contact" class="btn btn-primary" style="padding:10px 17px">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="wrap">
+      <a href="../index.html#work" class="breadcrumb">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Selected work
+      </a>
+      <p class="eyebrow">Generative AI · Architecture study</p>
+      <h1>Automan AI</h1>
+      <p class="lede">An industrial conversational analytics concept built around a strict division of labour: the backend answers the question with real data, and the language model explains that answer without inventing new numbers.</p>
+      <div class="project-meta">
+        <div class="meta-item"><span>Role</span><b>Architecture study with a senior developer</b></div>
+        <div class="meta-item"><span>Company</span><b>Coding Pillars LLP</b></div>
+        <div class="meta-item"><span>Focus</span><b>Grounded LLM analytics</b></div>
+        <div class="meta-item"><span>My involvement</span><b>Exploration, not sole build</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-body">
+    <div class="wrap prose">
+      <h2>The business problem: questions, not dashboards.</h2>
+      <p>Factory teams already have production, maintenance, downtime and defect data. What they often lack is a fast way to ask a plain-language question — “which line had the most downtime last month?” — without waiting for an analyst to write a query or build another dashboard.</p>
+      <p>A conversational interface looks like the obvious answer. But a general-purpose LLM asked to answer a numerical business question will happily produce a plausible number. In an industrial setting, a confident wrong figure is worse than no answer at all.</p>
+      <div class="callout"><p><b>Accurate involvement:</b> I studied this architecture alongside a senior developer, who handled most of the implementation. I did not independently architect or build the Automan AI platform. This page documents the design principles I explored, not a claim of sole authorship.</p></div>
+
+      <h3>The core design principle</h3>
+      <p>The backend performs the actual database queries and analytical calculations. The LLM receives those results and turns them into an explanation. It is not asked to retrieve records, compute totals or infer missing figures. This separates the part that must be exact from the part that benefits from natural language.</p>
+      <div class="callout"><p><b>Backend owns the facts. The model owns the explanation.</b> If the database returns 14 downtime events, the LLM explains 14. It does not decide that 18 sounds more likely.</p></div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>01 / Architecture</span><h3>Query in, grounded answer out</h3></div>
+      <div class="prose">
+        <p>The architecture explored a serverless AWS path for the application layer, with a separate analytical path for the data itself. The language model is deliberately kept away from raw record access.</p>
+        <div class="arch-diagram">
+          <div class="arch-flow">
+            <div class="arch-node"><b>User question</b><small>natural language</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node hot"><b>Query router</b><small>intent → data request</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><b>Backend query</b><small>database + calculation</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><b>Grounded result</b><small>exact figures returned</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><b>LLM explanation</b><small>Llama 70B via Groq</small></div>
+          </div>
+        </div>
+        <p>The application layer was explored with AWS Lambda and API Gateway, with DynamoDB and S3 in the data and storage path and CloudFront for delivery. The Node.js and Express.js backend provided the API surface, while PostgreSQL-to-DynamoDB migration was part of the architectural study.</p>
+        <p>Groq was used to serve Llama 70B with low-latency inference. The model’s job was interpretation: turning structured results into a readable answer for a factory user, including context about what the numbers mean.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>02 / Reliability</span><h3>Hallucination control by design</h3></div>
+      <div class="prose">
+        <p>Hallucination is often treated as a prompt-engineering problem. Here it was treated as an architecture problem. The model cannot invent a statistic if it is never asked to produce one from memory.</p>
+        <ul>
+          <li><strong>Grounded inputs.</strong> The model receives the result of a real query, not a vague instruction to “answer from the data.”</li>
+          <li><strong>Query routing.</strong> The user’s intent is translated into a defined data request before any language generation happens.</li>
+          <li><strong>No raw computation in the model.</strong> Totals, averages and comparisons are calculated by the backend, where they can be tested.</li>
+          <li><strong>Explanation, not extrapolation.</strong> The LLM is constrained to describing the returned figures and their business meaning.</li>
+        </ul>
+        <p>This does not make a system immune to error. The query can be wrong, the underlying data can be incomplete, and the explanation can still mislead. But it removes one major failure mode: a language model confidently fabricating business numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>03 / Involvement</span><h3>What I actually did</h3></div>
+      <div class="prose">
+        <p>My contribution was architectural exploration alongside a senior developer. I studied how the pieces fit together, how the backend and LLM responsibilities were separated, and how grounded responses were designed to prevent invented statistics.</p>
+        <p>That work gave me practical exposure to enterprise generative AI concerns that rarely appear in tutorial projects: query routing, serverless deployment patterns, database migration trade-offs and the discipline of constraining a model’s role.</p>
+        <div class="callout"><p><b>What this is not:</b> it is not a claim that I built the Automan AI website, designed the full system alone, or operated it in production. It is a documented architecture study with a senior developer.</p></div>
+        <h3>Technologies explored</h3>
+        <div class="tech-list">
+          <span class="chip explored">Groq API</span><span class="chip explored">Llama 70B</span><span class="chip explored">AWS Lambda</span><span class="chip explored">API Gateway</span><span class="chip explored">DynamoDB</span><span class="chip explored">S3</span><span class="chip explored">CloudFront</span><span class="chip explored">Node.js</span><span class="chip explored">Express.js</span><span class="chip explored">PostgreSQL</span><span class="chip explored">Query routing</span><span class="chip explored">Grounded responses</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a href="shopping-analytics.html" class="next-project">
+      <div><span>Next case study</span><b>Customer Shopping Behavior</b></div>
+      <div class="link-arrow">From 3,900+ records to a dashboard
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> Shrey Bhandari.</span>
+    <div class="footer-links"><a href="../index.html">Portfolio</a><a href="../index.html#resume">Resume</a><a href="mailto:shreybhandari.work@gmail.com">Email</a></div>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Shopping Behavior Analysis — Data Analytics Case Study | Shrey Bhandari</title>
+<meta name="description" content="An end-to-end customer shopping analytics project across 3,900+ transactions using Python, pandas, SQL and Power BI.">
+<meta name="author" content="Shrey Bhandari">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="Customer Shopping Behavior Analysis">
+<meta property="og:description" content="Data cleaning, SQL analysis, customer segmentation and a Power BI dashboard built from 3,900+ transaction records.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f26a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23101408'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header scrolled">
+  <div class="wrap nav">
+    <a href="../index.html" class="logo"><span class="logo-mark">SB</span><span class="logo-word">Shrey Bhandari</span></a>
+    <nav class="nav-links" aria-label="Project navigation">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="factory-vision.html">Factory Vision</a>
+      <a href="automan-ai.html">Automan AI</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="../index.html#contact" class="btn btn-primary" style="padding:10px 17px">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="project-hero">
+    <div class="wrap">
+      <a href="../index.html#work" class="breadcrumb">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Selected work
+      </a>
+      <p class="eyebrow">Data analytics · End-to-end</p>
+      <h1>Customer Shopping Behavior</h1>
+      <p class="lede">A complete analytics workflow across more than 3,900 transaction records — cleaned in pandas, interrogated with SQL, segmented into customer groups and presented as an interactive Power BI dashboard.</p>
+      <div class="project-meta">
+        <div class="meta-item"><span>Role</span><b>Data analyst</b></div>
+        <div class="meta-item"><span>Dataset</span><b>3,900+ transactions</b></div>
+        <div class="meta-item"><span>Stack</span><b>Python · SQL · Power BI</b></div>
+        <div class="meta-item"><span>Output</span><b>Dashboard + insights</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-body">
+    <div class="wrap prose">
+      <h2>The question: who buys, what sells, and where should attention go?</h2>
+      <p>Transaction data is rarely ready for analysis. It arrives with duplicates, inconsistent types and fields that need to be reshaped before a question can be answered reliably. This project treated cleaning and analysis as one workflow, not two disconnected exercises.</p>
+      <p>The objective was straightforward: understand customer purchasing behaviour well enough to support marketing strategy and customer engagement. That meant finding product preferences, purchasing patterns, revenue concentration and meaningful customer segments — then making the result readable in a dashboard.</p>
+      <div class="stat-row">
+        <div class="stat-box"><b>3,900+</b><span>Transaction records</span></div>
+        <div class="stat-box"><b>4</b><span>Core tools in the workflow</span></div>
+        <div class="stat-box"><b>1</b><span>Interactive dashboard</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>01 / Dataset</span><h3>Transaction-level records</h3></div>
+      <div class="prose">
+        <p>The dataset contained more than 3,900 customer shopping transactions. Each record described a purchase event, with attributes that could be used to examine customer behaviour, product preference and purchasing patterns across the customer base.</p>
+        <p>The analytical value was not in any single row. It was in the relationships: which product categories customers buy, which segments account for repeat purchasing, and how sales patterns change across categories and periods.</p>
+        <h3>What the analysis needed to support</h3>
+        <ul>
+          <li>Customer segmentation based on purchasing behaviour.</li>
+          <li>Product preference and category-level performance.</li>
+          <li>Revenue contribution by product and customer segment.</li>
+          <li>A dashboard that a non-technical stakeholder could explore.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>02 / Preparation</span><h3>Cleaning before conclusions</h3></div>
+      <div class="prose">
+        <p>The pandas stage focused on making the data consistent and analysis-ready: inspecting structure, resolving data-quality issues, standardising fields and preparing transformed columns for SQL and visualisation.</p>
+        <p>This is the part of analytics that does not demo well but determines whether the dashboard can be trusted. A segmentation built on inconsistent customer identifiers or duplicated transactions is worse than no segmentation at all.</p>
+        <div class="arch-diagram">
+          <div class="arch-flow">
+            <div class="arch-node"><b>Raw transactions</b><small>3,900+ records</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node hot"><b>pandas cleaning</b><small>quality + transformation</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><b>SQL analysis</b><small>behaviour + segments</small></div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><b>Power BI</b><small>interactive dashboard</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>03 / SQL</span><h3>Questions expressed as queries</h3></div>
+      <div class="prose">
+        <p>SQL was used to move from cleaned records to behavioural answers. The analysis examined customer purchasing patterns, product preferences and revenue contribution, with aggregations that made segment-level comparison possible.</p>
+        <p>The queries were written to answer business questions rather than to demonstrate syntax: which customer groups buy most often, which products dominate particular segments, and where revenue concentration sits. Those results then shaped the dashboard structure.</p>
+        <h3>Analysis themes</h3>
+        <ul>
+          <li>Customer segmentation by purchase behaviour.</li>
+          <li>Product and category preference.</li>
+          <li>Repeat purchasing and engagement patterns.</li>
+          <li>Revenue contribution by product and segment.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>04 / Dashboard</span><h3>Power BI as a communication layer</h3></div>
+      <div class="prose">
+        <p>The final Power BI dashboard brought revenue, customer segmentation and product preference into one interactive view. The design goal was progressive disclosure: headline patterns first, segment detail second, transaction-level context only when needed.</p>
+        <div class="callout">
+          <p><b>Dashboard evidence.</b> The interactive Power BI dashboard is part of the project deliverable. This page intentionally does not use an illustrative revenue chart in its place, because a decorative chart can be mistaken for real analysis output. The actual dashboard export is available on request while the screenshot is being added.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="wrap">
+      <div class="side"><span>05 / Findings</span><h3>What the analysis surfaced</h3></div>
+      <div class="prose">
+        <p>The work produced a clearer picture of purchasing behaviour: identifiable customer segments, differences in product preference across those segments, and revenue concentration that could inform targeting.</p>
+        <p>Those findings were translated into recommendations for marketing strategy and customer engagement. No financial impact or growth statistic is claimed here, because the project did not measure the effect of decisions taken after the analysis.</p>
+        <h3>What this project demonstrates</h3>
+        <ul>
+          <li>Cleaning and transforming a non-trivial transaction dataset in pandas.</li>
+          <li>Writing SQL to answer behavioural and commercial questions.</li>
+          <li>Designing a Power BI dashboard around a stakeholder’s decision, not around available fields.</li>
+          <li>Communicating findings without exaggerating their business impact.</li>
+        </ul>
+        <h3>Tools</h3>
+        <div class="tech-list">
+          <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Data cleaning</span><span class="chip">Customer segmentation</span><span class="chip">KPI analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a href="factory-vision.html" class="next-project">
+      <div><span>Back to flagship</span><b>Factory Vision</b></div>
+      <div class="link-arrow">Industrial anomaly detection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> Shrey Bhandari.</span>
+    <div class="footer-links"><a href="../index.html">Portfolio</a><a href="../index.html#resume">Resume</a><a href="mailto:shreybhandari.work@gmail.com">Email</a></div>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
